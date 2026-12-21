@@ -1,0 +1,9 @@
+cff-version: 1.2.0
+message: "If you use TopoLab in research or teaching, please cite this software."
+type: software
+title: TopoLab
+authors:
+  - family-names: "Lévy"
+    given-names: "Damien"
+repository-code: "https://github.com/levydamien/topolab"
+url: "https://levydamien.github.io/topolab/"
