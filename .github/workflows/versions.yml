@@ -1,0 +1,54 @@
+name: Numéroter la version publiée de TopoLab
+
+on:
+  workflow_dispatch:
+
+concurrency: topolab-public-versions
+
+jobs:
+  version:
+    if: github.repository == 'levydamien/topolab' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/github-script@3a2844b7e9c422d3c10d287c895573f7108da1b3 # v9
+        with:
+          script: |
+            const {createHash} = require('node:crypto')
+            const repo = context.repo
+            const first = 'c1d92ae8374785db649bcc85c7f34872878c5ff0'
+            const paths = ['index.html', 'topolab.png', 'CITATION.cff',
+                           'theory/FlatEchoReconstruction.pdf', 'theory/FlatEchoReconstruction.zip']
+            const site = async sha => {
+              const {data} = await github.rest.git.getTree({...repo, tree_sha: sha, recursive: '1'})
+              if (data.truncated) throw Error('Arbre Git incomplet')
+              return paths.map(path => {
+                const file = data.tree.find(f => f.path === path && f.type === 'blob')
+                if (!file) throw Error('Fichier absent de GitHub : ' + path)
+                return file.sha
+              })
+            }
+            const tags = (await github.paginate(github.rest.repos.listTags, {...repo, per_page: 100}))
+              .filter(t => /^v[1-9][0-9]*$/.test(t.name))
+              .sort((a,b) => Number(a.name.slice(1)) - Number(b.name.slice(1)))
+            if (tags.some((tag,i) => tag.name !== 'v' + (i+1)) ||
+                (tags.length && tags[0].commit.sha !== first))
+              throw Error('Vérifier la suite des tags publics à partir de v1')
+
+            const previous = await site(tags.at(-1)?.commit.sha ?? first)
+            const current = await site(context.sha)
+            for (const [i,path] of paths.entries()) {
+              const response = await fetch('https://levydamien.github.io/topolab/' + path, {cache: 'no-store'})
+              if (!response.ok) throw Error('Fichier indisponible sur Pages : ' + path)
+              const bytes = Buffer.from(await response.arrayBuffer())
+              const sha = createHash('sha1').update('blob ' + bytes.length + '\0').update(bytes).digest('hex')
+              if (sha !== current[i]) throw Error('GitHub Pages diffère de la version demandée pour ' + path)
+            }
+            const {data: main} = await github.rest.repos.getBranch({...repo, branch: 'main'})
+            if (main.commit.sha !== context.sha) throw Error('La branche main a changé')
+            const mark = (n,sha) => github.rest.git.createRef({...repo, ref: 'refs/tags/v' + n, sha})
+            if (!tags.length) await mark(1,first)
+            let version = tags.length || 1
+            if (current.some((sha,i) => sha !== previous[i])) await mark(++version,context.sha)
+            core.info('Version publique de TopoLab : v' + version)
