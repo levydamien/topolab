@@ -2617,6 +2617,8 @@ td:first-child,th:first-child{text-align:left}
 .guiding .utilities #guideLeave:hover{background:#d7efe9}
 .guiding #language{margin:0}
 .guiding #tourMenu{padding-block:19px;align-items:center;justify-content:space-between}
+#backToGuide{flex:none;margin-right:clamp(14px,3vw,40px);min-height:44px;padding:9px 14px;border:1px solid #bdd5cf;background:white;color:#10665e;font-size:15px}
+#backToGuide:hover{background:#e2f4ef}
 #guideTabs{display:flex;align-items:center;gap:4px;justify-content:space-between;width:100%;margin:0}
 #guideTabs button{position:relative;font-size:15px;letter-spacing:-.12px;padding:12px clamp(8px,1vw,14px);color:var(--tab-muted);gap:7px;background:transparent;transition:color .16s}
 @media(hover:hover){
@@ -2781,10 +2783,10 @@ td:first-child,th:first-child{text-align:left}
 @media(prefers-reduced-motion:no-preference){
  .lightIndex button span:last-child{animation:revealParameter .42s calc(var(--i)*.37s) both}
 }
-#journey:is([data-chapter=&quot;14&quot;],[data-chapter=&quot;16&quot;]) #guideTitle{margin-block:12px 10px}
-#journey:is([data-chapter=&quot;14&quot;],[data-chapter=&quot;16&quot;]) #guideCopy{line-height:1.43}
-#journey:is([data-chapter=&quot;14&quot;],[data-chapter=&quot;16&quot;]) #guideData{margin-top:13px}
-@media(min-width:950px){#journey:is([data-chapter=&quot;14&quot;],[data-chapter=&quot;16&quot;]){gap:16px}}
+#journey:is([data-chapter=&quot;14&quot;],[data-chapter=&quot;16&quot;],[data-chapter=&quot;20&quot;]) #guideTitle{margin-block:12px 10px}
+#journey:is([data-chapter=&quot;14&quot;],[data-chapter=&quot;16&quot;],[data-chapter=&quot;20&quot;]) #guideCopy{line-height:1.43}
+#journey:is([data-chapter=&quot;14&quot;],[data-chapter=&quot;16&quot;],[data-chapter=&quot;20&quot;]) #guideData{margin-top:13px}
+@media(min-width:950px){#journey:is([data-chapter=&quot;14&quot;],[data-chapter=&quot;16&quot;],[data-chapter=&quot;20&quot;]){gap:16px}}
 .noetherCopy{font-size:16px;line-height:1.43;color:#3a525c}
 .noetherCopy p{margin:0}
 #guideData .noetherCopy .onlyIf{margin-top:14px}
@@ -3345,6 +3347,9 @@ td:first-child,th:first-child{text-align:left}
   #guideButtons{min-height:44px}
 }
 @media(max-width:550px){
+  #backToGuide{max-width:42%;margin-right:10px;padding:6px 9px;font-size:14px;white-space:normal;text-wrap:balance}
+  #backToGuide:not([hidden])~#chapterPicker{flex-direction:column-reverse;align-items:flex-end;gap:3px;min-width:0}
+  #backToGuide:not([hidden])~#chapterPicker .chapterChoice{max-width:100%}
   .guiding{--gutter:9px}
   .guiding #guideBrand{display:none!important}
   .guiding .top{gap:6px;height:53px;padding:0 10px}
@@ -3466,7 +3471,7 @@ td:first-child,th:first-child{text-align:left}
      under the actions, then scroll completely clear of them. */
   #guideButtons{position:sticky;bottom:0;z-index:3;isolation:isolate;padding:7px 0 max(8px,env(safe-area-inset-bottom));margin-block:-3px -8px}
   #guideButtons::before{content:&#x27;&#x27;;position:absolute;inset:0 -4px;z-index:-1;background:white;box-shadow:0 -4px 5px #ffffffbe}
-  #journey :is(select,button,summary,input){scroll-margin-bottom:82px}
+  #journey :is(select,button,summary,input,a){scroll-margin-bottom:82px}
   #journey #guideButtons button{scroll-margin-bottom:8px}
   #journey #tourExits:not([hidden]){margin-top:0}
   /* A short lesson has room for the picker alongside its progress marks.
@@ -3480,8 +3485,8 @@ td:first-child,th:first-child{text-align:left}
   #journey:not(:has(#guideSteps button:nth-child(10))) #guideMeta{grid-column:2;align-self:center;min-height:40px}
   #journey:not(:has(#guideSteps button:nth-child(10))) #guideKind{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
   #journey :is(#guideNarrative&gt;div:not(#guideMeta),#guideData,#guideButtons,#tourExits){grid-column:1/-1;min-width:0}
-  #journey:is([data-chapter=&quot;14&quot;],[data-chapter=&quot;16&quot;]) #guideTitle{margin-block:4px}
-  #journey:is([data-chapter=&quot;14&quot;],[data-chapter=&quot;16&quot;]) #guideData{margin-top:6px}
+  #journey:is([data-chapter=&quot;14&quot;],[data-chapter=&quot;16&quot;],[data-chapter=&quot;20&quot;]) #guideTitle{margin-block:4px}
+  #journey:is([data-chapter=&quot;14&quot;],[data-chapter=&quot;16&quot;],[data-chapter=&quot;20&quot;]) #guideData{margin-top:6px}
   .guiding #sky #scene[data-drive]:not(.deep){height:clamp(222px,61vw,310px)}
   .guiding #sky #scene[data-spin]:not([data-spectrometer]):not(.deep){height:clamp(300px,85vw,388px)}
   #sky:has(#scene[data-spin]) #guideKey{font-size:13px;line-height:1.35}
@@ -3491,9 +3496,43 @@ td:first-child,th:first-child{text-align:left}
   /* Long reference panels start with a table or diagram. Their actions
      must stay below the text, clear of the chapter picker. */
   #journey[data-chapter=&quot;14&quot;]:not([data-step=&quot;3&quot;]) #guideButtons,
+  #journey[data-chapter=&quot;20&quot;][data-step=&quot;1&quot;] #guideButtons,
   #journey[data-chapter=&quot;17&quot;][data-step=&quot;2&quot;] #guideButtons,
   #journey[data-chapter=&quot;17&quot;]:has(#tourExits:not([hidden])) #guideButtons{position:relative}
   #journey:has(.lawCopy) #tourExits{margin-top:4px}
+}
+
+/* Keep the same viewpoint selector as the covering-space experiment. */
+#dopplerViews{display:none}
+.guiding #sky:has(#scene[data-doppler-mirror]){container-type:inline-size}
+.guiding #sky #scene[data-doppler-mirror]:not(.deep){height:clamp(354px,30vw,440px);margin-bottom:10px}
+.guiding #sky:has(#scene[data-doppler-mirror]) :is(#guideView,#guideKey){display:none!important}
+.guiding:not(.demonstrating) #sky:has(#scene[data-doppler-mirror]) #dopplerViews{display:flex}
+#dopplerViews{flex:1;max-width:480px}
+#journey[data-chapter=&quot;20&quot;] #guideData .guideFollowup{line-height:1.43}
+#journey[data-chapter=&quot;20&quot;] #guideData .guideFollowup:first-child{margin-top:0}
+#sky:has(#scene[data-doppler-mirror]) #guideTime{min-width:9em;text-align:right;white-space:nowrap}
+#dopplerViews button{font-size:clamp(13px,3.8cqw,16px);min-height:44px;text-wrap:balance}
+#dopplerReverse{display:none;align-items:center;justify-content:center;gap:7px;min-height:44px;padding:8px 13px;border:1px solid #78c5bf99;background:#103746;color:#e3faf6;font-size:14px;white-space:nowrap}
+.guiding:not(.demonstrating) #sky:has(#scene[data-doppler-mirror]) #dopplerReverse:not([hidden]){display:flex}
+#dopplerReverse svg{width:18px;height:18px;color:#ffab82}
+#dopplerReverse:hover{background:#1b4858;border-color:#96e9dc}
+#dopplerReverse:focus-visible{outline:2px solid #99efdc;outline-offset:2px}
+#dopplerReverse[aria-pressed=true]{background:#473438;color:#ffe4d7;border-color:#ffa77f}
+#dopplerReverse[aria-pressed=true] svg{transform:scaleX(-1)}
+@container (min-width:541px) and (max-width:740px){
+  #sky:has(#scene[data-doppler-mirror]) #guideHUD:has(#dopplerReverse:not([hidden])) #guideTime{display:none}
+}
+@container (max-width:540px){
+  .guiding #sky #scene[data-doppler-mirror]:not(.deep){height:clamp(220px,66cqw,300px)}
+  #sky:has(#scene[data-doppler-mirror]) #guideHUD{gap:7px;padding-inline:10px}
+  #sky:has(#scene[data-doppler-mirror]) #guideTime{display:none}
+  /* Keep the question in view above the launch action. */
+  #dopplerReverse{flex:0 0 31%;align-self:stretch;font-size:13px;line-height:1.2;padding:5px;gap:4px;white-space:normal;text-wrap:balance}
+  #dopplerReverse svg{flex-shrink:0}
+}
+@container (max-width:350px){
+  #dopplerReverse svg{display:none}
 }
 
 /* Predictions live beside the controls. Comparisons only appear at a stop. */
@@ -4861,6 +4900,7 @@ td:first-child,th:first-child{text-align:left}
 &lt;section id=&quot;blindGame&quot; hidden aria-labelledby=&quot;blindTitle&quot;&gt;&lt;/section&gt;
 &lt;div id=&quot;screenButtons&quot; hidden&gt;&lt;button id=&quot;screenBack&quot;&gt;&lt;/button&gt;&lt;button id=&quot;screenPlay&quot;&gt;&lt;/button&gt;&lt;button id=&quot;screenExit&quot;&gt;&lt;/button&gt;&lt;/div&gt;
 &lt;div id=&quot;tourMenu&quot; class=&quot;inTour&quot;&gt;
+  &lt;button type=&quot;button&quot; id=&quot;backToGuide&quot; hidden&gt;&lt;/button&gt;
   &lt;nav id=&quot;guideTabs&quot;&gt;&lt;/nav&gt;
   &lt;div id=&quot;chapterPicker&quot;&gt;&lt;div class=&quot;chapterChoice&quot;&gt;&lt;span id=&quot;chapterLabel&quot; aria-hidden=&quot;true&quot;&gt;&lt;/span&gt;&lt;select id=&quot;guideChapter&quot;&gt;&lt;/select&gt;&lt;/div&gt;&lt;span id=&quot;chapterNumber&quot;&gt;&lt;/span&gt;&lt;/div&gt;
 &lt;/div&gt;
@@ -4884,6 +4924,14 @@ td:first-child,th:first-child{text-align:left}
    &lt;div class=&quot;sky&quot; id=&quot;sky&quot;&gt;
     &lt;div class=&quot;inTour&quot; id=&quot;guideHUD&quot;&gt;
      &lt;span id=&quot;guideView&quot;&gt;&lt;/span&gt;
+     &lt;div id=&quot;dopplerViews&quot; class=&quot;compareChanges&quot; role=&quot;group&quot;&gt;
+      &lt;button type=&quot;button&quot; data-doppler-view=&quot;m&quot;&gt;&lt;/button&gt;
+      &lt;button type=&quot;button&quot; data-doppler-view=&quot;mirror&quot;&gt;&lt;/button&gt;
+     &lt;/div&gt;
+     &lt;button id=&quot;dopplerReverse&quot; type=&quot;button&quot; aria-controls=&quot;scene&quot; aria-pressed=&quot;false&quot; hidden&gt;
+      &lt;svg viewBox=&quot;0 0 24 24&quot; fill=&quot;none&quot; stroke=&quot;currentColor&quot; stroke-width=&quot;1.8&quot; stroke-linecap=&quot;round&quot; stroke-linejoin=&quot;round&quot; aria-hidden=&quot;true&quot;&gt;&lt;path d=&quot;M3 7h18l-4-4M21 17H3l4 4&quot;/&gt;&lt;/svg&gt;
+      &lt;span&gt;&lt;/span&gt;
+     &lt;/button&gt;
      &lt;div id=&quot;pairViews&quot; role=&quot;group&quot; hidden&gt;
       &lt;button type=&quot;button&quot; data-chart=&quot;compact&quot;&gt;Quotient&lt;/button&gt;
       &lt;button type=&quot;button&quot; data-chart=&quot;time&quot;&gt;&lt;/button&gt;
@@ -11504,20 +11552,21 @@ if(typeof module===&#x27;object&#x27;)module.exports=LightClock;
    follows only its own sections, regardless of the order in guide.js. */
 const TourPlan=(()=&gt;{
   &#x27;use strict&#x27;;
-  // Menu boundaries are independent of saved chapter/step IDs. The two
-  // openings share a tab with the first lesson, and the recaps keep their
+  // Menu boundaries are independent of saved chapter/step IDs. The
+  // openings share a tab with their lesson, and the recaps keep their
   // original solvers, URLs and step numbers when placed in Conclusion.
   const ranges=[
     [&#x27;kinematics&#x27;,-1,0,1,18],[&#x27;kinematics&#x27;,-1,0,4],[&#x27;kinematics&#x27;,0,4,15],
     [&#x27;kinematics&#x27;,1,0,10],[&#x27;kinematics&#x27;,2,0,13],[&#x27;kinematics&#x27;,3,0,8],
     [&#x27;kinematics&#x27;,4,0,14],[&#x27;kinematics&#x27;,20,14,16,4],
-    [&#x27;charges&#x27;,14,0,1,19],[&#x27;charges&#x27;,14,0,4],[&#x27;charges&#x27;,16,0,6],[&#x27;charges&#x27;,15,0,3],
+    [&#x27;charges&#x27;,14,0,1,19],[&#x27;charges&#x27;,14,0,4],
+    [&#x27;charges&#x27;,16,0,2,20],[&#x27;charges&#x27;,16,0,6],[&#x27;charges&#x27;,15,0,3],
     [&#x27;charges&#x27;,10,0,7],[&#x27;charges&#x27;,12,0,2],[&#x27;charges&#x27;,17,0,3],[&#x27;charges&#x27;,21,3,9,17],
     [&#x27;further&#x27;,22,6,7,16],[&#x27;further&#x27;,4,16,24],
     [&#x27;further&#x27;,6,0,11],[&#x27;further&#x27;,7,0,8]];
   const sections=ranges.map(([tour,lesson,first,end,chapter=Math.max(0,lesson)])=&gt;({
     tour,lesson,chapter,first,end,
-    bit:lesson&lt;0||chapter===19?0:1&lt;&lt;(lesson+(lesson&gt;=8||(lesson===4&amp;&amp;first&gt;0)?8:0))
+    bit:lesson&lt;0||chapter===19||chapter===20?0:1&lt;&lt;(lesson+(lesson&gt;=8||(lesson===4&amp;&amp;first&gt;0)?8:0))
   }));
   function section(chapter,step){
     return sections.find(s=&gt;s.chapter===chapter&amp;&amp;step&gt;=s.first&amp;&amp;step&lt;s.end);
@@ -11544,6 +11593,11 @@ const TourPlan=(()=&gt;{
     return n+&#x27; &#x27;+(n===1?L(&#x27;step&#x27;,&#x27;étape&#x27;):L(&#x27;steps&#x27;,&#x27;étapes&#x27;));
   }
   // Keep old links and saved flights usable without renumbering other chapters.
+  function dopplerStop({mode,pov}){
+    // The first links named the moving object instead of its observer.
+    return {step:[&#x27;moving&#x27;,&#x27;m&#x27;,&#x27;mirror&#x27;].includes(mode)?1:0,
+      pov:mode===&#x27;m&#x27;||pov===&#x27;mirror&#x27;?&#x27;mirror&#x27;:&#x27;m&#x27;};
+  }
   function retiredFurther(chapter,step){
     if(chapter===8)return {chapter:6,step:0}; // Follow on to Magnetism.
     if(chapter===0&amp;&amp;step&gt;=15&amp;&amp;step&lt;=16)return {chapter:16,step:step===15?0:2};
@@ -11572,7 +11626,7 @@ const TourPlan=(()=&gt;{
     if(id===&#x27;charges&#x27;)return L(&#x27;Symmetries and conservation&#x27;,&#x27;Symétries et conservation&#x27;);
     return L(&#x27;Going further&#x27;,&#x27;Pour aller plus loin&#x27;);
   }
-  return {sections,list,tabs,stepCount,section,neighbor,title,topic,retiredFurther};
+  return {sections,list,tabs,stepCount,section,neighbor,title,topic,dopplerStop,retiredFurther};
 })();
 if(typeof module===&#x27;object&#x27;)module.exports=TourPlan;
 
@@ -17248,15 +17302,16 @@ function installPortal(api){
     if(view===&#x27;challenge&#x27;)blindGame.show();
     sync();
   }
-  function activate(key,n=0,k=0){
+  function activate(key,n=0,k=0,link=null){
     if(key===&#x27;methods&#x27;||key===&#x27;topology&#x27;){methods(key);return}
     if(key===&#x27;challenge&#x27;){show(&#x27;challenge&#x27;);return}
     if(key===&#x27;guide&#x27;||key===&#x27;lab&#x27;||key===&#x27;resume&#x27;){
       const fromHome=view!==&#x27;lab&#x27;;
+      const origin=link&amp;&amp;!fromHome&amp;&amp;tour.active?{id:link.id||tools.id,top:window.scrollY}:null;
       if(key===&#x27;lab&#x27;&amp;&amp;!fromHome&amp;&amp;tour.active&amp;&amp;route().chapter===3){kleinLab();return}
       if(key===&#x27;lab&#x27;&amp;&amp;fromHome)workshop.bench.fresh();
       show(&#x27;lab&#x27;);
-      if(key===&#x27;guide&#x27;)tour.goTo(n,k);
+      if(key===&#x27;guide&#x27;)tour.goTo(n,k,origin);
       if(key===&#x27;lab&#x27;&amp;&amp;(fromHome||tour.active)){
         if(fromHome||!homeVisited||route().chapter===18||(!route().chapter&amp;&amp;!route().step))api.free(&#x27;circle&#x27;,false);
         else{api.free();workshop.bench.fromGuide(route())}
@@ -17283,13 +17338,13 @@ function installPortal(api){
     if(view===&#x27;challenge&#x27;)blindGame?.params(p);
     if(view===&#x27;lab&#x27;){
       if(active){
-        // Keep all published Milne links. The new timeline has its own slug.
+        // Keep each published Energy URL independent of its position in the tab.
         const momentum=momentumStops.find(([n,k])=&gt;chapter===n&amp;&amp;step===k);
         const id=chapter===18||chapter===19?&#x27;start&#x27;:
           chapter===2?t2Stops[step]:chapter===4?hwStops[step]:chapter===1&amp;&amp;step===9?&#x27;growth&#x27;:
-          chapter===16&amp;&amp;step===3?&#x27;unroll&#x27;:chapter===16&amp;&amp;step===4?&#x27;4&#x27;:chapter===16&amp;&amp;step===5?&#x27;summary&#x27;:
+          chapter===20?&#x27;doppler&#x27;:chapter===16&amp;&amp;step&lt;6?[&#x27;1&#x27;,&#x27;2&#x27;,&#x27;3&#x27;,&#x27;unroll&#x27;,&#x27;4&#x27;,&#x27;summary&#x27;][step]:
           chapter===10&amp;&amp;step&gt;=5?(step===5?&#x27;spectrometer&#x27;:&#x27;doppler&#x27;):momentum?momentum[2]:prologue||chapter===14?step+1:localStep+1;
-        const slug=chapter===16&amp;&amp;step===6?&#x27;milne-clock&#x27;:chapter===10?&#x27;angular-momentum&#x27;:chapter===19?&#x27;noether&#x27;:momentum?&#x27;momentum&#x27;:slugs[chapter];
+        const slug=chapter===16&amp;&amp;step===6?&#x27;milne-clock&#x27;:chapter===10?&#x27;angular-momentum&#x27;:chapter===19?&#x27;noether&#x27;:chapter===20?&#x27;energy&#x27;:momentum?&#x27;momentum&#x27;:slugs[chapter];
         path=&#x27;guide/&#x27;+(prologue?&#x27;relativity&#x27;:slug)+&#x27;/&#x27;+id;
         const snap=tour.snapshot();
         if(chapter===0&amp;&amp;!prologue&amp;&amp;snap.cylinder)p.set(&#x27;view&#x27;,&#x27;time&#x27;);
@@ -17328,6 +17383,11 @@ function installPortal(api){
             p.set(&#x27;instrument&#x27;,snap.measure.spectrum?&#x27;spectrometer&#x27;:&#x27;clock&#x27;);
             p.set(&#x27;nm&#x27;,snap.measure.wavelength);
           }
+        }
+        if(chapter===20){
+          if(step===1)p.set(&#x27;mode&#x27;,&#x27;moving&#x27;);
+          if(step===1&amp;&amp;snap.dopplerMirror.away)p.set(&#x27;direction&#x27;,&#x27;away&#x27;);
+          if(snap.dopplerMirror.pov===&#x27;mirror&#x27;)p.set(&#x27;pov&#x27;,&#x27;mirror&#x27;);
         }
         if(chapter===16&amp;&amp;step===5&amp;&amp;snap.measure.period!==MilneSpectrum.guide.period)p.set(&#x27;lambda&#x27;,snap.measure.period);
         if(chapter===16&amp;&amp;step&lt;5){
@@ -17444,6 +17504,9 @@ function installPortal(api){
       }
       if(id===&#x27;relativity&#x27;)stop=Math.min(stop,tour.circleStart-1);
       if((!k||k===&#x27;start&#x27;)&amp;&amp;(id===&#x27;relativity&#x27;||id===&#x27;noether&#x27;)){ch=id===&#x27;relativity&#x27;?18:19;stop=0}
+      const doppler=id===&#x27;energy&#x27;&amp;&amp;(!k||k===&#x27;doppler&#x27;)&amp;&amp;
+        TourPlan.dopplerStop({mode:p.get(&#x27;mode&#x27;),pov:p.get(&#x27;pov&#x27;)});
+      if(doppler){ch=20;stop=doppler.step}
       const retired=TourPlan.retiredFurther(ch,stop);
       if(retired){ch=retired.chapter;stop=retired.step}
       activate(&#x27;guide&#x27;,ch,stop);
@@ -17488,6 +17551,7 @@ function installPortal(api){
           if(stop===2)flags.review={parameter:Number(p.get(&#x27;change&#x27;))};
           if(stop===3)flags.measure={spectrum:p.get(&#x27;instrument&#x27;)===&#x27;spectrometer&#x27;,wavelength:Number(p.get(&#x27;nm&#x27;))};
         }
+        if(doppler)flags.dopplerMirror={pov:doppler.pov,away:doppler.step===1&amp;&amp;p.get(&#x27;direction&#x27;)===&#x27;away&#x27;};
         if(ch===16&amp;&amp;stop&lt;6){
           flags.measure={elapsed:p.has(&#x27;flight&#x27;)?Number(p.get(&#x27;flight&#x27;)):undefined,
             guess:p.get(&#x27;guess&#x27;),period:p.has(&#x27;lambda&#x27;)?Number(p.get(&#x27;lambda&#x27;)):undefined,
@@ -17601,7 +17665,7 @@ function installPortal(api){
     const a=e.target.closest(&#x27;a[href^=&quot;https://&quot;]&#x27;);
     if(a&amp;&amp;host&amp;&amp;window.openai?.openExternal){e.preventDefault();window.openai.openExternal({href:a.href});return}
     const link=e.target.closest(&#x27;[data-open]&#x27;);
-    if(link){if(link.tagName===&#x27;A&#x27;)e.preventDefault();activate(link.dataset.open,+link.dataset.startCh||0,Number(link.dataset.startStep)||0);return}
+    if(link){if(link.tagName===&#x27;A&#x27;)e.preventDefault();activate(link.dataset.open,+link.dataset.startCh||0,Number(link.dataset.startStep)||0,link);return}
     queueMicrotask(sync);
   });
   body.addEventListener(&#x27;change&#x27;,()=&gt;queueMicrotask(sync));
@@ -22740,6 +22804,245 @@ function drawTourMotivation(canvas,options){
 
 
 
+// Track the same crest, with c = 1. The time slider follows M&#x27;s clock.
+// Its halfway point is reflection in either drawing. Positive beta means
+// approach, negative beta means recession, in both coordinate systems.
+function mirrorFlight(pov,moving,progress,away=false){
+  const beta=moving?(away?-.08:.08):0,fromMirror=pov===&#x27;mirror&#x27;;
+  const u=fromMirror?beta:0,v=fromMirror?0:-beta;
+  const hit=1/(1-v),end=2*hit/(1+u),back=progress&gt;=.5;
+  const t=back?hit+(2*progress-1)*(end-hit):2*progress*hit;
+  const lamp=u*t,mirror=1+v*t,front=back?2*hit-t:t;
+  // Each receiver measures in its own frame. Reflection itself is elastic
+  // in the mirror frame. Returning to M introduces the second Doppler factor.
+  const sent=460,ratio=(1-beta)/(1+beta);
+  const measured=sent*Math.sqrt(ratio),received=sent*ratio;
+  const outgoing=fromMirror?measured:sent,reflected=fromMirror?measured:received;
+  const mirrorReading=back?measured:null,returnReading=progress&gt;=1?received:null;
+  const reading=fromMirror?mirrorReading:returnReading;
+  return {u,v,t,hit,end,lamp,mirror,front,sent,measured,received,outgoing,reflected,back,reading,mirrorReading,returnReading};
+}
+if(typeof module===&#x27;object&#x27;)module.exports={mirrorFlight};
+
+function createDopplerMirror({$,canvas,L,F,colors,refresh}){
+  const views=$(&#x27;dopplerViews&#x27;),reverse=$(&#x27;dopplerReverse&#x27;);
+  let pov=&#x27;m&#x27;,away=false;
+  function reset(state){
+    pov=state?.pov===&#x27;mirror&#x27;?&#x27;mirror&#x27;:&#x27;m&#x27;;
+    away=state?.away===true;
+  }
+  const snapshot=()=&gt;({pov,away});
+  reverse.addEventListener(&#x27;click&#x27;,()=&gt;{
+    away=!away;
+    refresh({restart:true});
+  });
+  views.addEventListener(&#x27;click&#x27;,e=&gt;{
+    const button=e.target.closest(&#x27;button&#x27;);
+    if(!button||button.dataset.dopplerView===pov)return;
+    pov=button.dataset.dopplerView;
+    refresh();
+  });
+  const title=()=&gt;L(&#x27;What is the Doppler effect?&#x27;,&#x27;Qu’est-ce que l’effet Doppler ?&#x27;);
+  const mirrorFrame=()=&gt;L(&#x27;Mirror’s frame&#x27;,&#x27;Repère du miroir&#x27;);
+  const lampFrame=()=&gt;L(&#x27;M’s frame&#x27;,&#x27;Repère de M&#x27;);
+  const heading=()=&gt;pov===&#x27;mirror&#x27;?mirrorFrame():lampFrame();
+  const nm=n=&gt;F(n,Number.isInteger(n)?0:1)+&#x27; nm&#x27;;
+  const term=words=&gt;&#x27;&lt;strong class=&quot;guideTerm&quot;&gt;&#x27;+words+&#x27;&lt;/strong&gt;&#x27;;
+  function clock(progress){
+    if(progress===0)return L(&#x27;Before emission&#x27;,&#x27;Avant l’émission&#x27;);
+    if(progress&gt;=1)return L(&#x27;Trip complete&#x27;,&#x27;Trajet terminé&#x27;);
+    if(progress&lt;.5)return L(&#x27;Outbound&#x27;,&#x27;Aller&#x27;);
+    return progress&lt;.515?L(&#x27;Reflection&#x27;,&#x27;Réflexion&#x27;):L(&#x27;Return&#x27;,&#x27;Retour&#x27;);
+  }
+  function copy(step){
+    if(step===0)return L(
+      &#x27;M’s flashlight is the source of the blue beam: its crests are 460 nm apart.&#x27;,
+      &#x27;La lampe de M est la source du rayon bleu : ses crêtes sont espacées de 460 nm.&#x27;);
+    if(pov===&#x27;mirror&#x27;){
+      const a=mirrorFlight(pov,true,0,away);
+      const sent=term(nm(a.sent)),seen=term(nm(a.outgoing));
+      return L(
+        &#x27;In M’s frame, the flashlight emits a wave of &#x27;+sent+&#x27;, but the mirror sees a wavelength of &#x27;+seen+&#x27; from the moment of emission.&#x27;,
+        &#x27;Dans son repère, M émet une onde de &#x27;+sent+&#x27;, alors que le miroir voit une onde de &#x27;+seen+&#x27; dès l’émission.&#x27;);
+    }
+    return L(
+      &#x27;The &lt;strong class=&quot;guideTerm&quot;&gt;Doppler effect&lt;/strong&gt; is the change in wavelength caused by relative motion between a source and a receiver.&#x27;,
+      &#x27;L’&lt;strong class=&quot;guideTerm&quot;&gt;effet Doppler&lt;/strong&gt; est le changement de longueur d’onde dû au mouvement relatif entre une source et le récepteur.&#x27;);
+  }
+  function narrative(progress,step){
+    const para=html=&gt;&#x27;&lt;p class=&quot;guideFollowup&quot;&gt;&#x27;+html+&#x27;&lt;/p&gt;&#x27;;
+    if(step===0)return para(L(
+      &#x27;From the mirror’s point of view, the light it reflects has the same wavelength as the light it receives.&#x27;,
+      &#x27;Du point de vue du miroir, la lumière qu’il renvoie a la même longueur d’onde que celle qu’il reçoit.&#x27;))+
+      para(&#x27;&lt;strong&gt;&#x27;+L(
+        &#x27;When M and the mirror are both at rest, they each measure 460 nm.&#x27;,
+        &#x27;Quand M et le miroir sont tous deux à l’arrêt, ils mesurent tous les deux 460 nm.&#x27;)+&#x27;&lt;/strong&gt;&#x27;);
+    const a=mirrorFlight(pov,true,progress,away);
+    const mirror=pov===&#x27;mirror&#x27;;
+    const outward=mirror?para(away?L(
+      &#x27;From the mirror’s point of view, the flashlight moves away from the crests it has already emitted, increasing the distance between them.&#x27;,
+      &#x27;Du point de vue du miroir, la lampe s’éloigne des crêtes qu’elle a déjà émises, ce qui augmente leur espacement.&#x27;):L(
+      &#x27;From the mirror’s point of view, the flashlight moves toward the crests it has already emitted, bringing them closer together.&#x27;,
+      &#x27;Du point de vue du miroir, la lampe avance vers les crêtes qu’elle a déjà émises, ce qui réduit leur espacement.&#x27;)):para(L(
+      &#x27;In M’s frame, the wavelength stays at &#x27;+term(nm(a.outgoing))+&#x27; all the way to the mirror.&#x27;,
+      &#x27;Dans le repère de M, la longueur d’onde reste de &#x27;+term(nm(a.outgoing))+&#x27; jusqu’au miroir.&#x27;));
+    if(!a.back)return outward+para(&#x27;&lt;strong class=&quot;guidePrompt&quot;&gt;&#x27;+L(
+      &#x27;What changes when the light reflects?&#x27;,&#x27;Que change la réflexion ?&#x27;)+&#x27;&lt;/strong&gt;&#x27;);
+
+    // The reflected wavelength is known at the mirror. M&#x27;s own reading
+    // stays blank in the diagram until the wave has reached M.
+    const shift=term(away?L(&#x27;redshift&#x27;,&#x27;décalage vers le rouge&#x27;):L(&#x27;blueshift&#x27;,&#x27;décalage vers le bleu&#x27;));
+    const returned=term(nm(a.received));
+    if(mirror)return outward+para(L(
+      &#x27;After reflection, the wave keeps the same &#x27;+shift+&#x27; in the mirror’s frame.&#x27;,
+      &#x27;Après la réflexion, le miroir renvoie l’onde avec le même &#x27;+shift+&#x27;.&#x27;))+
+      para(away?L(
+        &#x27;For M, the mirror is now a source moving away. A second redshift increases the wavelength to &#x27;+returned+&#x27; on the return trip.&#x27;,
+        &#x27;Pour M, le miroir est alors une source qui s’éloigne. Ce second décalage porte la longueur d’onde à &#x27;+returned+&#x27; au retour.&#x27;):L(
+        &#x27;For M, the mirror is now an approaching source. A second blueshift shortens the wavelength to &#x27;+returned+&#x27; on the return trip.&#x27;,
+        &#x27;Pour M, le miroir est alors une source qui se rapproche. Ce second décalage ramène la longueur d’onde à &#x27;+returned+&#x27; au retour.&#x27;));
+    return outward+para(away?L(
+      &#x27;After reflection, the mirror acts as a source moving away from M. As it moves away from the crests it has already reflected, their spacing increases to &#x27;+returned+&#x27;, producing a &#x27;+shift+&#x27;.&#x27;,
+        &#x27;Après la réflexion, le miroir joue le rôle d’une source qui s’éloigne de M. En s’éloignant des crêtes qu’il a déjà réfléchies, il augmente leur espacement. Ce &#x27;+shift+&#x27; porte la longueur d’onde à &#x27;+returned+&#x27;.&#x27;):L(
+      &#x27;After reflection, the mirror acts as a source approaching M. As it moves toward the crests it has already reflected, their spacing decreases to &#x27;+returned+&#x27;, producing a &#x27;+shift+&#x27;.&#x27;,
+        &#x27;Après la réflexion, le miroir joue le rôle d’une source qui se rapproche de M. En avançant vers les crêtes qu’il a déjà réfléchies, il réduit leur espacement. Ce &#x27;+shift+&#x27; ramène la longueur d’onde à &#x27;+returned+&#x27;.&#x27;));
+  }
+  function legend(){
+    reverse.querySelector(&#x27;span&#x27;).textContent=L(&#x27;Reverse velocity&#x27;,&#x27;Inverser la vitesse&#x27;);
+    reverse.setAttribute(&#x27;aria-pressed&#x27;,String(away));
+    views.setAttribute(&#x27;aria-label&#x27;,L(&#x27;Point of view&#x27;,&#x27;Point de vue&#x27;));
+    for(const button of views.children){
+      const key=button.dataset.dopplerView;
+      button.textContent=key===&#x27;m&#x27;?L(&#x27;M’s point of view&#x27;,&#x27;Point de vue de M&#x27;):L(&#x27;Mirror’s point of view&#x27;,&#x27;Point de vue du miroir&#x27;);
+      button.setAttribute(&#x27;aria-pressed&#x27;,String(pov===key));
+    }
+    return &#x27;&#x27;;
+  }
+  function draw(progress,step){
+    const [g,w,h]=View.fit(canvas);
+    if(!w||!h)return;
+    const moving=step===1;
+    const a=mirrorFlight(pov,moving,progress,away);
+    const tint=n=&gt;MilneSpectrum.tint(n);
+    const {line,dot,glow,torch}=observerArtwork(g,{...colors,cw:tint(a.sent)});
+    const compact=w&lt;490,margin=compact?14:26;
+    const bottom=h*.66,y=bottom*.49,scale=Math.min(1.7,w/470,bottom/119);
+    const left=margin+129*scale,right=w-(compact?34:60);
+    // Both runs start at the same separation. Leave room for the longer
+    // flight so reversing the velocity never moves the starting positions.
+    const bounds=moving&amp;&amp;!away?mirrorFlight(pov,true,1,true):a;
+    const lo=Math.min(0,bounds.u*bounds.end),hi=1+Math.max(0,bounds.v*bounds.end);
+    const dist=(right-left)/(hi-lo),px=x=&gt;left+(x-lo)*dist;
+    const lx=px(a.lamp),mx=px(a.mirror),fx=px(a.front);
+    const my=y,half=bottom*.265,ink=&#x27;#edf9fa&#x27;,motion=&#x27;#ffab82&#x27;;
+    const face=(size,weight=550)=&gt;weight+&#x27; &#x27;+size+&#x27;px system-ui,sans-serif&#x27;;
+    const back=a.back,launched=progress&gt;0;
+    const wave=back?a.reflected:a.outgoing,color=tint(wave);
+    function sinusoid(x1,x2,cy,origin,period,amp,c,width){
+      if(x2&lt;=x1)return;
+      g.beginPath();
+      for(let x=x1;x&lt;x2+1;x++){
+        const xx=Math.min(x,x2);
+        g.lineTo(xx,cy-amp*Math.cos((xx-origin)*2*Math.PI/period));
+      }
+      g.strokeStyle=c;g.lineWidth=width;g.stroke();
+    }
+    // Fade the incident trace as the reflected front sweeps back across it.
+    // The magnification is the same on both legs.
+    // Keep the wavelength scale fixed when the direction of motion changes.
+    const spacing=Math.max(21,(right-left)/9),amp=Math.min(18,spacing*.34);
+    function beam(x1,x2,head,n,dir){
+      const shade=tint(n),period=spacing*n/a.sent;
+      line([x1,y],[x2,y],shade+&#x27;25&#x27;,10);
+      line([x1,y],[x2,y],shade+&#x27;ab&#x27;,2);
+      sinusoid(x1,x2,y,head-dir*period/4,period,amp,shade,compact?2.1:2.7);
+    }
+    line([lx,y],[mx,y],&#x27;#8dbdd029&#x27;,1);
+    const fade=Math.max(0,1-(a.t-a.hit)/.42);
+    if(launched&amp;&amp;fade&gt;0){
+      g.save();g.globalAlpha=Math.min(1,fade*fade);
+      beam(lx,fx,px(a.t),a.outgoing,1);
+      g.restore();
+    }
+    if(back)beam(fx,mx,fx,a.reflected,-1);
+    torch(lx-106*scale,y,0,scale,launched ? .65 : .16);
+    // Silver backing and reflective face.
+    const thick=compact?7:11;
+    line([mx+thick*.6,my-half],[mx+thick*.6,my+half],&#x27;#538698&#x27;,thick);
+    for(let i=-4;i&lt;=4;i++){
+      const tick=my+half*i/4.7;
+      line([mx+thick*.35,tick+2.5],[mx+thick,tick-2.5],&#x27;#99c2ca&#x27;,1.5);
+    }
+    line([mx,my-half],[mx,my+half],&#x27;#e1ffff&#x27;,compact?3:4);
+    if(launched){glow(fx,y,compact?21:34,color,.9);dot(fx,y,compact?3.5:5,&#x27;#fff&#x27;)}
+    const flash=back?Math.max(0,1-(a.t-a.hit)/.085):0;
+    if(flash)glow(mx,y,half*.95,ink,flash*.86);
+    const labelX=(mx+lx)/2;
+    const sign=back?-1:1,span=Math.min(53,(mx-lx)*.41);
+    if(launched)View.arrow(g,labelX-sign*span/2,y-bottom*.22,sign*span,0,color,2.4);
+    function velocity(x,y,dx,dy){
+      View.arrow(g,x,y,dx,dy,&#x27;#081822&#x27;,4);
+      View.arrow(g,x,y,dx,dy,motion,2.35);
+    }
+    if(moving){
+      const dir=Math.sign(a.u||a.v);
+      const cx=a.u?lx-67*scale:mx;
+      const len=compact?38:64,cy=bottom*.115;
+      velocity(cx-dir*len/2,cy,dir*len,0);
+      const speed=Math.abs(a.u||a.v);
+      const gap=compact?28:43;
+      View.text(g,a.u?lx-67*scale+gap:mx-gap,bottom*.115,F(speed,2)+&#x27; c&#x27;,motion,a.u?&#x27;left&#x27;:&#x27;right&#x27;,
+        face(compact?12:14));
+    }
+    // The light&#x27;s colour belongs to the selected frame, while the
+    // flashlight&#x27;s reference wavelength always belongs to its source.
+    const source=launched?L(&#x27;M emits&#x27;,&#x27;M émet&#x27;):L(&#x27;M’s flashlight&#x27;,&#x27;Lampe de M&#x27;);
+    const mirror=pov===&#x27;mirror&#x27;;
+    const sourceFrame=lampFrame();
+    const shifted=moving&amp;&amp;a.reading!==null;
+    const setup=!moving?L(&#x27;M and the mirror are at rest&#x27;,&#x27;M et le miroir sont à l’arrêt&#x27;):
+      away?(mirror?L(&#x27;M moves away from the mirror&#x27;,&#x27;M s’éloigne du miroir&#x27;):L(&#x27;The mirror moves away from M&#x27;,&#x27;Le miroir s’éloigne de M&#x27;)):
+      mirror?L(&#x27;M approaches the mirror&#x27;,&#x27;M se rapproche du miroir&#x27;):L(&#x27;The mirror approaches M&#x27;,&#x27;Le miroir se rapproche de M&#x27;);
+    const result=away?
+      (mirror?L(&#x27;Redshift seen by the mirror&#x27;,&#x27;Décalage vers le rouge pour le miroir&#x27;):L(&#x27;Redshift seen by M&#x27;,&#x27;Décalage vers le rouge pour M&#x27;)):
+      (mirror?L(&#x27;Blueshift seen by the mirror&#x27;,&#x27;Décalage vers le bleu pour le miroir&#x27;):L(&#x27;Blueshift seen by M&#x27;,&#x27;Décalage vers le bleu pour M&#x27;));
+    const caption=!moving||!launched?setup:shifted?result:
+      (mirror?L(&#x27;Light as seen by the mirror&#x27;,&#x27;Lumière vue par le miroir&#x27;):L(&#x27;Light as seen by M&#x27;,&#x27;Lumière vue par M&#x27;));
+    View.text(g,w/2,bottom*.86,caption,shifted?(away?&#x27;#ffb29c&#x27;:&#x27;#d1c5ff&#x27;):&#x27;#c3dce2&#x27;,&#x27;center&#x27;,face(compact?13:16,600));
+    const row=h-bottom;
+    line([margin,bottom],[w-margin,bottom],&#x27;#a2d9e33b&#x27;,1);
+    const tight=w&lt;390;
+    const edge=compact ? .305 : 1/3;
+    for(const fraction of [edge,1-edge]){
+      line([w*fraction,bottom+row*.16],[w*fraction,h-row*.14],&#x27;#a2d9e33b&#x27;,1);
+    }
+    const description=[caption];
+    function reading(x,label,n,frame){
+      View.text(g,x,bottom+row*.2,label,&#x27;#d4e7ed&#x27;,&#x27;center&#x27;,face(tight?12:compact?13:16));
+      View.text(g,x,bottom+row*.83,frame,&#x27;#b5cdd1&#x27;,&#x27;center&#x27;,face(compact?12:14,450));
+      const font=&#x27;600 &#x27;+(tight?15:compact?17:22)+&#x27;px Consolas,monospace&#x27;;
+      if(n===null){
+        View.text(g,x,bottom+row*.515,&#x27;—&#x27;,&#x27;#9fbcc7&#x27;,&#x27;center&#x27;,font);
+        return;
+      }
+      const value=nm(n);
+      description.push(label+&#x27; &#x27;+value+&#x27; (&#x27;+frame+&#x27;)&#x27;);
+      g.font=font;
+      const start=x-g.measureText(value).width/2;
+      dot(start-6,bottom+row*.515,compact?4:5,tint(n));
+      View.text(g,x+7,bottom+row*.515,value,ink,&#x27;center&#x27;,font);
+    }
+    reading(w*edge/2,source,a.sent,sourceFrame);
+    reading(w/2,L(&#x27;Mirror receives&#x27;,&#x27;Le miroir reçoit&#x27;),a.mirrorReading,mirrorFrame());
+    reading(w*(1-edge/2),L(&#x27;M receives&#x27;,&#x27;M reçoit&#x27;),a.returnReading,sourceFrame);
+    const label=description.join(&#x27; · &#x27;);
+    if(canvas.getAttribute(&#x27;aria-label&#x27;)!==label)canvas.setAttribute(&#x27;aria-label&#x27;,label);
+  }
+  return {reset,snapshot,title,copy,heading,legend,clock,narrative,draw};
+}
+
+
+
 // Illustrations for the final stops. In particular, the hypothetical
 // measurement never becomes a velocity in the spacetime or Maxwell solvers.
 function createLawFinale(api){
@@ -23138,7 +23441,7 @@ const transverseAim=()=&gt;L(&#x27;In both trials, M sends a flash straight up i
 // the diagram shows the pair frame or the charges have already moved.
 const launchSpeed=()=&gt;Math.round(100*Math.hypot(...api.cfg.init[0].v))/100;
 const tabNames=()=&gt;[tr(&#x27;circle&#x27;),tr(&#x27;milneCone&#x27;),tr(&#x27;torus2&#x27;),tr(&#x27;klein&#x27;),&#x27;Hantzsche–Wendt&#x27;,tr(&#x27;circle&#x27;),L(&#x27;Magnetism&#x27;,&#x27;Magnétisme&#x27;),L(&#x27;Opposite charges at high speed&#x27;,&#x27;Charges à grande vitesse&#x27;),null,tr(&#x27;milneCone&#x27;),tr(&#x27;torus2&#x27;),&#x27;Hantzsche–Wendt&#x27;,L(&#x27;Light drive&#x27;,&#x27;Propulsion&#x27;),L(&#x27;Charge drift&#x27;,&#x27;Deux charges&#x27;),&#x27;Noether&#x27;,&#x27;Orientation&#x27;];
-const kinds=[&#x27;circle&#x27;,&#x27;milne&#x27;,&#x27;square&#x27;,&#x27;klein&#x27;,&#x27;hw&#x27;,&#x27;circle&#x27;,&#x27;square&#x27;,&#x27;square&#x27;,&#x27;circle&#x27;,&#x27;milne&#x27;,&#x27;klein&#x27;,&#x27;hw&#x27;,&#x27;hw&#x27;,&#x27;hw&#x27;,&#x27;circle&#x27;,&#x27;square&#x27;,&#x27;circle&#x27;,&#x27;hw&#x27;,&#x27;circle&#x27;,&#x27;circle&#x27;];
+const kinds=[&#x27;circle&#x27;,&#x27;milne&#x27;,&#x27;square&#x27;,&#x27;klein&#x27;,&#x27;hw&#x27;,&#x27;circle&#x27;,&#x27;square&#x27;,&#x27;square&#x27;,&#x27;circle&#x27;,&#x27;milne&#x27;,&#x27;klein&#x27;,&#x27;hw&#x27;,&#x27;hw&#x27;,&#x27;hw&#x27;,&#x27;circle&#x27;,&#x27;square&#x27;,&#x27;circle&#x27;,&#x27;hw&#x27;,&#x27;circle&#x27;,&#x27;circle&#x27;,&#x27;circle&#x27;];
 const icons=[&#x27;circle&#x27;,&#x27;milne&#x27;,&#x27;square&#x27;,&#x27;klein&#x27;,&#x27;hw&#x27;,&#x27;orbit&#x27;,&#x27;rays&#x27;,&#x27;speed&#x27;,&#x27;wave&#x27;,&#x27;milne&#x27;,&#x27;orbit&#x27;,&#x27;momentum&#x27;,&#x27;momentum&#x27;,&#x27;orbit&#x27;,&#x27;relativity&#x27;,&#x27;square&#x27;,&#x27;rays&#x27;];
 // Saved checkpoints keep their (chapter, step) identifiers when a section moves.
 const circleStart=4;
@@ -23181,11 +23484,12 @@ let fall=FallModel.select(),showPairField=false;
 const pairLesson=p=&gt;!!(p.drift||p.physics&amp;&amp;p.physics!==&#x27;energy&#x27;);
 const studies=createHWStudies({$,canvas,L,F});
 const construction=p=&gt;p.focus===&#x27;join&#x27;||p.focus===&#x27;expansion&#x27;;
+const lightRoundTrip=p=&gt;p.circles||p.focus===&#x27;dopplerMirror&#x27;;
 // Diagrams with independent transport leave Next available during playback.
 const illustration=p=&gt;!!(construction(p)||p.focus===&#x27;mirrorSetup&#x27;||p.focus===&#x27;circleClass&#x27;||
-  p.directions||p.circles||p.lightSummary||p.orientation?.setup||p.spin?.index===0||p.focus===&#x27;doppler&#x27;);
+  p.directions||lightRoundTrip(p)||p.lightSummary||p.orientation?.setup||p.spin?.index===0||p.focus===&#x27;doppler&#x27;);
 const shotButton=p=&gt;!!(p.drive||p.waitForFlash||p.spin?.fire);
-const diagramTime=p=&gt;p.spin||p.lightSummary||construction(p)||p.focus===&#x27;circleClass&#x27;||p.circles||p.orientation;
+const diagramTime=p=&gt;p.spin||p.lightSummary||construction(p)||p.focus===&#x27;circleClass&#x27;||lightRoundTrip(p)||p.orientation;
 const hasSeek=p=&gt;!!(p.ms&amp;&amp;(p.focus===&#x27;parameters&#x27;||p.klein||p.physics||p.drift||p.study||diagramTime(p)));
 let boxTrial=0,orbitChoice=null,skyCount=23;
 function moveKlein(mode,q){
@@ -23198,6 +23502,8 @@ function moveKlein(mode,q){
 }
 const cancelKleinDrag=Klein.gestures(canvas,()=&gt;active&amp;&amp;chapter===3?kleinPanels:null,moveKlein,()=&gt;api.save());
 let returnToTorus=false;
+// This detour belongs to the current visit, never to a shared URL.
+let guideOrigin=null;
 let chargeChoice=-1,electricView=false;
 // Predictions belong to the question, not the stop where a measurement
 // is revealed. Integer selections survive a language change and a replay.
@@ -23258,7 +23564,7 @@ function setup(n,velocity=0,trial=0){
     cfg.end=1;
     return cfg;
   }
-  if(n===14||n===16||n===18||n===19)return setup(0); // Neutral clock during the optical introduction.
+  if(n===14||n===16||n===18||n===19||n===20)return setup(0); // Neutral clock during the optical introduction.
   if(n===12||n===17){
     // Use the ordinary Hantzsche–Wendt camera and clock. The study
     // renderer supplies its own event list or recorded mechanical data.
@@ -23342,14 +23648,22 @@ function story(n,trial=0){
   };
   const move=(ms,watch,other={})=&gt;({ms,watch,...other});
   const next=()=&gt;L(&#x27;Next&#x27;,&#x27;Suite&#x27;)+&#x27; · &#x27;+tabNames()[n+1];
+  if(n===20){
+    const waveTrial=(index,title,button)=&gt;page(1,0,&#x27;dopplerMirror&#x27;,title,dopplerMirror.copy(index),button,
+      {diagram:true,ms:7000,from:0,hold:.5,heading:dopplerMirror.heading(),
+       waitForFlash:{title,button:L(&#x27;Send the light wave&#x27;,&#x27;Envoyer l’onde lumineuse&#x27;)}});
+    waveTrial(0,dopplerMirror.title(),L(&#x27;Observe the Doppler effect&#x27;,&#x27;Observer l’effet Doppler&#x27;));
+    waveTrial(1,L(&#x27;What changes with motion?&#x27;,&#x27;Que change le mouvement ?&#x27;),L(&#x27;Compare two universes&#x27;,&#x27;Comparer deux univers&#x27;));
+    return entries;
+  }
   if(n===18||n===19){
     const ship=n===19;
     const title=ship?L(&#x27;Can a spaceship accelerate by catching its own light?&#x27;,
       &#x27;Un vaisseau peut-il accélérer en récupérant sa propre lumière ?&#x27;):
       L(&#x27;What can you learn about your universe?&#x27;,&#x27;Que peux-tu découvrir sur ton univers ?&#x27;);
     const copy=ship?
-      L(&#x27;Imagine a spaceship floating at rest. It emits a photon. The photon travels around the universe. The spaceship catches it again.&#x27;,
-        &#x27;Imagine un vaisseau au repos. Il émet un photon. Le photon fait le tour de l’Univers et le vaisseau le récupère.&#x27;):
+      L(&#x27;Imagine a spaceship, initially at rest, emitting a single photon. The photon travels all the way around the universe before the spaceship catches it again.&#x27;,
+        &#x27;Imagine un vaisseau au repos qui émet un photon. Celui-ci fait le tour de l’Univers avant que le vaisseau ne le récupère.&#x27;):
       L(&#x27;Imagine you are alone in the universe. You have a flashlight and a clock.&#x27;,
         &#x27;Imagine que tu es seul dans l’Univers. Tu as une lampe de poche et une montre.&#x27;);
     page(0,0,&#x27;motivation&#x27;,title,copy,ship?L(&#x27;Explore the symmetries&#x27;,&#x27;Explorer les symétries&#x27;):
@@ -23823,8 +24137,8 @@ function story(n,trial=0){
       {diagram:true,heading:lightReview.name()});
     page(0,0,&#x27;noether&#x27;,
       L(&#x27;What must be conserved?&#x27;,&#x27;Qu’est-ce qui se conserve ?&#x27;),
-      L(&#x27;By Noether’s theorem, each continuous symmetry of the laws of physics guarantees a conserved quantity for the whole universe, including its fields.&#x27;,
-        &#x27;D’après le théorème de Noether, à chaque symétrie continue des lois physiques correspond une quantité conservée dans l’Univers entier, champs physiques compris.&#x27;),
+      L(&#x27;By Noether’s theorem, each continuous symmetry of the laws of physics guarantees a conserved quantity for the whole universe.&#x27;,
+        &#x27;D’après le théorème de Noether, à chaque symétrie continue des lois physiques correspond une quantité conservée dans l’Univers entier.&#x27;),
       L(&#x27;Test a symmetry&#x27;,&#x27;Tester une symétrie&#x27;),
       {diagram:true,heading:L(&#x27;From symmetries to conserved quantities&#x27;,&#x27;Des symétries aux quantités conservées&#x27;)});
     page(0,0,&#x27;operational&#x27;,
@@ -24066,6 +24380,7 @@ function shell(){
     $(&#x27;guideCamera&#x27;).hidden=true;
     delete canvas.dataset.camera;canvas.removeAttribute(&#x27;title&#x27;);
     canvas.removeAttribute(&#x27;data-light-review&#x27;);
+    canvas.removeAttribute(&#x27;data-doppler-mirror&#x27;);
     $(&#x27;testChoices&#x27;).hidden=true;
     $(&#x27;measurePanel&#x27;).hidden=true;
     canvas.removeAttribute(&#x27;data-twin-skies&#x27;);
@@ -24082,6 +24397,8 @@ function shell(){
   $(&#x27;guideChapter&#x27;).setAttribute(&#x27;aria-label&#x27;,L(&#x27;Experiment&#x27;,&#x27;Expérience&#x27;));
   $(&#x27;guideSpeed&#x27;).setAttribute(&#x27;aria-label&#x27;,L(&#x27;Playback speed&#x27;,&#x27;Vitesse de lecture&#x27;));
   $(&#x27;guideBack&#x27;).textContent=L(&#x27;Back&#x27;,&#x27;Retour&#x27;);
+  $(&#x27;backToGuide&#x27;).hidden=!active||!guideOrigin||section().tour!==&#x27;further&#x27;;
+  $(&#x27;backToGuide&#x27;).textContent=L(&#x27;Back to the guide&#x27;,&#x27;Retour au guide&#x27;);
   $(&#x27;guideTabs&#x27;).setAttribute(&#x27;aria-label&#x27;,L(&#x27;Experiments&#x27;,&#x27;Expériences&#x27;));
   if(!active)return;
   const names=tabNames(),here=activeTab(),lessons=TourPlan.tabs(here.tour);
@@ -24131,6 +24448,7 @@ function choose(n,k=0,flags={}){
   kleinF=keepKlein?kleinF:Klein.stamp(flags.kleinF);
   orbitChoice=Number.isInteger(flags.orbitChoice)&amp;&amp;Geometry.operations[flags.orbitChoice]?flags.orbitChoice:flightSymmetry;
   hwParameter=EchoGuide.components.includes(flags.hwParameter)?flags.hwParameter:&#x27;vy&#x27;;
+  if(n===20&amp;&amp;!flags.back)dopplerMirror.reset(flags.dopplerMirror);
   book=story(chapter,boxTrial);step=clamp(k,0,book.length-1);
   ray3D=chapter===11?flags.ray3D!==false:!!book[step].directed&amp;&amp;flags.ray3D===true;
   pairChart=chartMenu()&amp;&amp;(flags.pairChart===&#x27;cover&#x27;||n===9&amp;&amp;flags.pairChart===&#x27;time&#x27;)?flags.pairChart:&#x27;compact&#x27;;
@@ -24148,7 +24466,7 @@ function choose(n,k=0,flags={}){
   fullMilne=book[step].focus===&#x27;flat&#x27;&amp;&amp;flags.fullMilne===true;
   fit.reset(flags,secondModel);
   shell();loadTrial();
-  showStep(step,false,null,{...flags,prepare:!flags.back&amp;&amp;(!flags.version||flags.fromLink)});
+  showStep(step,false,null,{...flags,prepare:(!flags.back||n===20)&amp;&amp;(!flags.version||flags.fromLink)});
 }
 // A saved fraction Tj / Tend can multiply back to one ulp below Tj.
 function brakeClock(p){
@@ -24178,6 +24496,12 @@ function togglePlayback(){
 function showStep(k,animate=false,resume=null,flags={}){
   frameShift=null;
   sweep=null;
+  // Only the transition from rest introduces motion in M&#x27;s frame.
+  // An explicit link or a restored experiment keeps its selected view.
+  if(chapter===20&amp;&amp;step===0&amp;&amp;k===1){
+    dopplerMirror.reset({...dopplerMirror.snapshot(),pov:&#x27;m&#x27;});
+    book=story(chapter);
+  }
   const previous=book[step];
   if(book[k].measure){
     if(k!==step&amp;&amp;[&#x27;pairedLight&#x27;,&#x27;energyRecap&#x27;].includes(previous.focus)&amp;&amp;[&#x27;pairedLight&#x27;,&#x27;energyRecap&#x27;].includes(book[k].focus)&amp;&amp;!flags.measure){
@@ -24246,8 +24570,9 @@ function showStep(k,animate=false,resume=null,flags={}){
   // Autoplay new steps by default. Back returns to the previous result;
   // saved positions, explicit launches and replays keep their own state.
   const fresh=flags.prepare&amp;&amp;!kleinReady&amp;&amp;!readyToLaunch&amp;&amp;!(fullMilne&amp;&amp;p.focus===&#x27;flat&#x27;);
+  const reduced=fresh&amp;&amp;matchMedia(&#x27;(prefers-reduced-motion: reduce)&#x27;).matches;
   const paused=resume!==null||!!(fresh&amp;&amp;shotButton(p));
-  const play=fresh&amp;&amp;(paused||!matchMedia(&#x27;(prefers-reduced-motion: reduce)&#x27;).matches);
+  const play=fresh&amp;&amp;(paused||!reduced);
   run=p.ms&amp;&amp;(animate||play)?{from:start,progress:resume??0,last:paused?null:performance.now(),paused}:null;
   if(p.turn&amp;&amp;run&amp;&amp;run.progress===0)run.wait=p.turn.brake?350:800;
   s.matching=p.matching?EchoSky.frame(p.matching,run?.progress??1):null;
@@ -24284,7 +24609,7 @@ function showStep(k,animate=false,resume=null,flags={}){
   }
   api.panel();
   post();api.draw();
-  const followDiagram=p.motivation||p.focus===&#x27;circleClass&#x27;||p.spin||p.orientation||p.measure||p.focus===&#x27;lightReview&#x27;||p.focus===&#x27;operational&#x27;||p.focus===&#x27;noether&#x27;||p.focus===&#x27;conservationRecap&#x27;||p.study||p.physics||p.drift||p.rotation||p.seam||p.directions||p.klein||p.circles||p.focus===&#x27;skyInverse&#x27;||p.focus===&#x27;echoTwins&#x27;||p.focus===&#x27;echoUniverse&#x27;||p.focus===&#x27;echoTopology&#x27;||p.laser||p.wavelength||p.directed||p.focus===&#x27;flat&#x27;||[&#x27;meet&#x27;,&#x27;models&#x27;,&#x27;later&#x27;].includes(p.focus)||run&amp;&amp;(p.mirror||p.aim||p.flight||p.spectralPair||p.focus===&#x27;growth&#x27;||p.focus===&#x27;ratio&#x27;||p.focus===&#x27;flat&#x27;||p.focus===&#x27;later&#x27;);
+  const followDiagram=p.motivation||p.focus===&#x27;circleClass&#x27;||p.spin||p.orientation||p.measure||p.focus===&#x27;lightReview&#x27;||p.focus===&#x27;operational&#x27;||p.focus===&#x27;noether&#x27;||p.focus===&#x27;conservationRecap&#x27;||p.study||p.physics||p.drift||p.rotation||p.seam||p.directions||p.klein||lightRoundTrip(p)||p.focus===&#x27;skyInverse&#x27;||p.focus===&#x27;echoTwins&#x27;||p.focus===&#x27;echoUniverse&#x27;||p.focus===&#x27;echoTopology&#x27;||p.laser||p.wavelength||p.directed||p.focus===&#x27;flat&#x27;||[&#x27;meet&#x27;,&#x27;models&#x27;,&#x27;later&#x27;].includes(p.focus)||run&amp;&amp;(p.mirror||p.aim||p.flight||p.spectralPair||p.focus===&#x27;growth&#x27;||p.focus===&#x27;ratio&#x27;||p.focus===&#x27;flat&#x27;||p.focus===&#x27;later&#x27;);
   if((followDiagram||p.matching||p.finale)&amp;&amp;!flags.selecting&amp;&amp;resume===null&amp;&amp;(lightEnergy.isPanel(p)?$(&#x27;measurePanel&#x27;):canvas).getBoundingClientRect().top&lt;0)
     $(&#x27;stage&#x27;).scrollIntoView({block:&#x27;start&#x27;,behavior:&#x27;instant&#x27;});
 }
@@ -24293,7 +24618,11 @@ function showStep(k,animate=false,resume=null,flags={}){
 function jumpTo(k){
   const tab=activeTab(),stop=tab.stops[k-tab.first];
   if(!Number.isInteger(k)||!stop)return;
-  if(stop.chapter!==chapter){choose(stop.chapter,stop.step);api.save();return}
+  if(stop.chapter!==chapter){
+    // Keep the selected point of view within Energy.
+    choose(stop.chapter,stop.step,stop.chapter===20?{dopplerMirror:dopplerMirror.snapshot()}:undefined);
+    api.save();return;
+  }
   k=stop.step;
   launchOrigin=null;readyToLaunch=false;showCurves=false;
   if(book[k].focus===&#x27;bearings&#x27;)alignedDial=true;
@@ -24334,7 +24663,8 @@ const stopLabels=[
   [&#x27;One ship, 24 shots|No light left behind|Braking with light|What did we learn?|Can we prove a physical law?|Is there a speed limit?|What would 2 c tell us?|One last question|What must M assume?&#x27;,
    &#x27;Un vaisseau, 24 tirs|Plus un seul photon en vol|Freiner avec la lumière|Que retenir ?|Peut-on prouver une loi physique ?|Existe-t-il une vitesse limite ?|Que montrerait une mesure à 2 c ?|Une dernière question|Que doit supposer M ?&#x27;],
   [&#x27;Alone in the universe&#x27;,&#x27;Seul dans l’Univers&#x27;],
-  [&#x27;A ship and its light&#x27;,&#x27;Un vaisseau et sa lumière&#x27;]
+  [&#x27;A ship and its light&#x27;,&#x27;Un vaisseau et sa lumière&#x27;],
+  [&#x27;M and the mirror at rest|Relative motion&#x27;,&#x27;M et le miroir à l’arrêt|Mouvement relatif&#x27;]
 ];
 function stepNavigation(){
   const bar=$(&#x27;guideSteps&#x27;),select=$(&#x27;guideStepPick&#x27;);
@@ -24376,6 +24706,8 @@ function post(){
   const rayButton=$(&#x27;guideRayView&#x27;);
   rayButton.hidden=p.focus===&#x27;parameters&#x27;||!p.directed&amp;&amp;chapter!==11;
   canvas.toggleAttribute(&#x27;data-hw-parameters&#x27;,p.focus===&#x27;parameters&#x27;);
+  canvas.toggleAttribute(&#x27;data-doppler-mirror&#x27;,p.focus===&#x27;dopplerMirror&#x27;);
+  $(&#x27;dopplerReverse&#x27;).hidden=p.focus!==&#x27;dopplerMirror&#x27;||step!==1;
   rayButton.toggleAttribute(&#x27;data-pair&#x27;,chapter===11);
   const charts=$(&#x27;pairViews&#x27;);
   charts.hidden=!chartMenu();
@@ -24457,7 +24789,7 @@ function post(){
   circlePlay.hidden=!illustration(p);
   if(!circlePlay.hidden){
     circlePlay.innerHTML=svg(live()?&#x27;pause&#x27;:&#x27;play&#x27;);
-    circlePlay.title=live()?&#x27;Pause&#x27;:!run?L(&#x27;Replay&#x27;,&#x27;Rejouer&#x27;):L(&#x27;Play&#x27;,&#x27;Lecture&#x27;);
+    circlePlay.title=awaitingShot(p)&amp;&amp;p.waitForFlash?p.waitForFlash.button:live()?&#x27;Pause&#x27;:!run?L(&#x27;Replay&#x27;,&#x27;Rejouer&#x27;):L(&#x27;Play&#x27;,&#x27;Lecture&#x27;);
     circlePlay.setAttribute(&#x27;aria-label&#x27;,circlePlay.title);
   }
   $(&#x27;guideWidths&#x27;).hidden=!(p.aim?.tilt&amp;&amp;!run);
@@ -24506,7 +24838,7 @@ function post(){
       statement.textContent=p.postulate;
       paragraph.replaceChildren(statement,&#x27; &#x27;+copy);
     }
-  }else if(section().tour===&#x27;further&#x27;&amp;&amp;copy.includes(&#x27;&lt;strong&#x27;)){
+  }else if((section().tour===&#x27;further&#x27;||p.focus===&#x27;dopplerMirror&#x27;)&amp;&amp;copy.includes(&#x27;&lt;strong&#x27;)){
     // Authored lesson copy only. Keep the inline terms out of the plain-text canvas label.
     if(paragraph.innerHTML!==copy)paragraph.innerHTML=copy;
   }else if(paragraph.textContent!==copy)paragraph.textContent=copy;
@@ -24525,7 +24857,7 @@ function post(){
     lightEnergy.pending(p)?lightEnergy.action(p):ending?tourName(primaryTour()):
     kleinReady||p.launchNext?svg(&#x27;play&#x27;)+p.button:p.button;
   $(&#x27;guideBack&#x27;).disabled=step===firstStep()&amp;&amp;!TourPlan.neighbor(section(),-1);
-  $(&#x27;guideRepeat&#x27;).disabled=p.focus===&#x27;conservationRecap&#x27;||!!prep||!!(p.spin&amp;&amp;fire)||kleinReady||(step===0&amp;&amp;!p.drive&amp;&amp;!p.orientation&amp;&amp;!p.spin&amp;&amp;!p.turn)||p.focus===&#x27;restLaunch&#x27;||p.focus===&#x27;slice&#x27;||p.focus===&#x27;laser&#x27;||p.focus===&#x27;mirrorResult&#x27;;
+  $(&#x27;guideRepeat&#x27;).disabled=p.focus===&#x27;conservationRecap&#x27;||!!prep||!!(p.spin&amp;&amp;fire)||kleinReady||(step===0&amp;&amp;!p.drive&amp;&amp;!p.orientation&amp;&amp;!p.spin&amp;&amp;!p.turn&amp;&amp;p.focus!==&#x27;dopplerMirror&#x27;)||p.focus===&#x27;restLaunch&#x27;||p.focus===&#x27;slice&#x27;||p.focus===&#x27;laser&#x27;||p.focus===&#x27;mirrorResult&#x27;;
   $(&#x27;guideRepeat&#x27;).title=p.drive?.shots.length===3?L(&#x27;Replay all three shots&#x27;,&#x27;Revoir les trois tirs&#x27;):&#x27;&#x27;;
   if(!circlePlay.hidden){
     $(&#x27;guideRepeat&#x27;).title=L(&#x27;Replay&#x27;,&#x27;Rejouer&#x27;);
@@ -24566,7 +24898,7 @@ function revealInstrument(){
 function next({skipPlayback=false}={}){
   if(page().focus===&#x27;echoTwins&#x27;&amp;&amp;skyPhase&lt;2){changeSky(skyPhase+1);return}
   if(!skipPlayback&amp;&amp;revealInstrument())return;
-  if(run&amp;&amp;!skipPlayback&amp;&amp;!illustration(page())){
+  if(run&amp;&amp;!skipPlayback&amp;&amp;(!illustration(page())||awaitingShot(page()))){
     const launch=ready();
     if(launch&amp;&amp;page().focus===&#x27;parameters&#x27;&amp;&amp;matchMedia(&#x27;(prefers-reduced-motion: reduce)&#x27;).matches)revealResult();
     else togglePlayback();
@@ -24600,8 +24932,7 @@ function next({skipPlayback=false}={}){
 function beginTour(id){
   const first=TourPlan.list(id)[0];
   completed|=section().bit;
-  choose(first.chapter,first.first);
-  api.save();
+  goTo(first.chapter,first.first,{id:id===primaryTour()?&#x27;guideAction&#x27;:&#x27;tourMore&#x27;,top:window.scrollY});
   window.scrollTo(0,0);
 }
 function back(){
@@ -24613,6 +24944,7 @@ function back(){
   if(returnToTorus&amp;&amp;page().focus===&#x27;torusAngle0&#x27;){showTorusRecap();return}
   if(step&gt;firstStep()){
     const k=step-1;
+    if(chapter===20){showStep(k,false,null,{prepare:true});return}
     showStep(k,false,null,book[k].measure||book[k].spin||book[k].turn||book[k].focus===&#x27;operational&#x27;||book[k].focus===&#x27;echoTwins&#x27;?{back:true}:book[k].focus===&#x27;skyInverse&#x27;?{skyCount}:{});return;
   }
   const prev=TourPlan.neighbor(section(),-1);
@@ -24717,6 +25049,7 @@ function leave(){
   frameShift=null;
   sweep=null;
   if(!active)return;
+  guideOrigin=null;
   active=false;run=null;shell();
   api.play(false);
   if(page().study){
@@ -24772,6 +25105,7 @@ function snapshot(){
   return {version:63,hwParameter,...(chapter===14?{review:lightReview.snapshot()}:{}),...(chapter===10?{lampSwap,spectralKlein}:{}),...(chapter===14||chapter===16?{measure:lightEnergy.snapshot()}:{}),study:studies.settings(),pairChart,returnToTorus,kleinX,kleinY,kleinF,ray3D,skyCount,...skyState(),active,chapter,step,fullMilne,...fit.snapshot(),aimPass,tempo,choice,chargeChoice,electricView,completed,frameB,compareRest,olderSlice,secondModel,cylinder,alignedDial,boxTrial,orbitChoice,readyToLaunch,showCurves,
     ...pairSettings(),fall:{...fall},showPairField,launchOrigin,predictions:{...predictions},
     ...(active&amp;&amp;page().focus===&#x27;join&#x27;?{joinWide}:{}),
+    ...(chapter===20?{dopplerMirror:dopplerMirror.snapshot()}:{}),
     kleinFinished:active&amp;&amp;book[step]?.focus===&#x27;kleinTurn&#x27;&amp;&amp;!kleinReady&amp;&amp;!run,
     ...(active&amp;&amp;book[step]?.focus===&#x27;speedLimit&#x27;?{probe:finale.snapshot()}:{}),
     face:active&amp;&amp;page().hwPairs?api.scene.faceId:null,progress:run?.progress??null};
@@ -25012,6 +25346,11 @@ function restore(v){
   }
   // The retired reference slide now opens the two-flight comparison.
   if(v.version&lt;63&amp;&amp;savedChapter===4&amp;&amp;target&gt;11)target--;
+  // The single Doppler experiment used to store its motion as a setting.
+  if(savedChapter===20&amp;&amp;target===0&amp;&amp;v.dopplerMirror?.mode){
+    const {step,pov}=TourPlan.dopplerStop(v.dopplerMirror);
+    target=step;v={...v,dopplerMirror:{pov}};
+  }
   const retired=TourPlan.retiredFurther(savedChapter,target);
   if(retired){
     savedChapter=retired.chapter;target=retired.step;
@@ -25032,7 +25371,10 @@ function restore(v){
   tempo=[.5,1,2].includes(v.tempo)?v.tempo:1;
   frameB=v.frameB===true;compareRest=v.compareRest===true;
   olderSlice=v.olderSlice===true;secondModel=v.secondModel===true;
-  if(!v.active){active=false;run=null;shell();return false}
+  if(!v.active){
+    if(chapter===20)dopplerMirror.reset(v.dopplerMirror);
+    active=false;run=null;shell();return false;
+  }
   choose(chapter,step,v);
   if(page().hwPairs&amp;&amp;typeof v.face===&#x27;string&#x27;&amp;&amp;v.face.length===1&amp;&amp;page().hwPairs.includes(v.face)){
     api.scene.faceId=v.face;api.context();setLegend();api.draw();
@@ -25053,13 +25395,17 @@ function restore(v){
   return true;
 }
 function start(){choose(18)}
-function goTo(n,k=0){
+function goTo(n,k=0,origin=null){
   const index=(v,limit)=&gt;Number.isInteger(v)?clamp(v,0,limit):0;
   n=index(n,kinds.length-1);k=index(k,Number.MAX_SAFE_INTEGER);
   if(n===5||n===9){n=16;k=0}
   if(n===11||n===13){n=12;k=0}
   const retired=TourPlan.retiredFurther(n,k);
   if(retired){n=retired.chapter;k=retired.step}
+  if(!origin||!active||TourPlan.section(n,k)?.tour!==&#x27;further&#x27;)guideOrigin=null;
+  else if(section().tour!==&#x27;further&#x27;){
+    guideOrigin={...origin,state:snapshot(),details:Array.from($(&#x27;guideData&#x27;).querySelectorAll(&#x27;details&#x27;),d=&gt;d.open)};
+  }
   choose(n,k,{alignedDial:n===2&amp;&amp;k===5});api.save();
 }
 function refresh(){
@@ -25102,7 +25448,7 @@ function key(e){
     if(b)$(&#x27;guideSteps&#x27;).querySelector(&#x27;[aria-current]&#x27;)?.focus({preventScroll:true});
     if(tab)$(&#x27;guideTabs&#x27;).querySelector(&#x27;[aria-pressed=true]&#x27;)?.focus({preventScroll:true});
   }
-  else if(e.key.toLowerCase()===&#x27;r&#x27;&amp;&amp;(step||page().orientation||page().spin||page().turn))$(&#x27;guideRepeat&#x27;).click();
+  else if(e.key.toLowerCase()===&#x27;r&#x27;&amp;&amp;(step||page().orientation||page().spin||page().turn||page().focus===&#x27;dopplerMirror&#x27;))$(&#x27;guideRepeat&#x27;).click();
 }
 $(&#x27;guideAction&#x27;).onclick=()=&gt;next();
 $(&#x27;circlePlay&#x27;).onclick=()=&gt;{
@@ -25177,6 +25523,19 @@ $(&#x27;guideCylinder&#x27;).onclick=()=&gt;{
   api.context();cameraControls();api.draw();api.save();
 };
 $(&#x27;guideBack&#x27;).onclick=back;
+$(&#x27;backToGuide&#x27;).onclick=()=&gt;{
+  if(!guideOrigin)return;
+  const {state,details,id,top}=guideOrigin;
+  guideOrigin=null;
+  restore({...state,completed});
+  $(&#x27;guideData&#x27;).querySelectorAll(&#x27;details&#x27;).forEach((d,i)=&gt;{d.open=!!details[i]});
+  const trigger=$(id);
+  trigger?.focus({preventScroll:true});
+  window.scrollTo(0,top);
+  // The text may wrap differently if the language or viewport changed.
+  if(pane.contains(trigger))trigger.scrollIntoView({block:&#x27;nearest&#x27;,behavior:&#x27;instant&#x27;});
+  api.save();
+};
 function replayShots(){
   showStep(step,true);
   api.save();
@@ -25194,11 +25553,12 @@ $(&#x27;tourMore&#x27;).onclick=()=&gt;beginTour(otherTour());
 $(&#x27;tourLab&#x27;).onclick=()=&gt;{completed|=section().bit;leave();api.save();window.scrollTo(0,0)};
 $(&#x27;guideStart&#x27;).onclick=()=&gt;{
   if(api.cfg.kind===&#x27;klein&#x27;&amp;&amp;chapter!==3&amp;&amp;chapter!==10){choose(3,0);api.save();return}
-  choose(chapter,step,{study:studies.settings(),lampSwap,spectralKlein,measure:chapter===14?lightEnergy.snapshot():undefined,fall,showPairField,pairChart,kleinX,kleinY,kleinF,hwParameter,skyCount,...skyState(),frameB,compareRest,olderSlice,secondModel,fullMilne,...fit.snapshot(),aimPass,cylinder,alignedDial,boxTrial,orbitChoice,ray3D,chargeChoice,electricView,readyToLaunch,launchOrigin,showCurves,...pairSettings()});
+  choose(chapter,step,{dopplerMirror:chapter===20?dopplerMirror.snapshot():undefined,study:studies.settings(),lampSwap,spectralKlein,measure:chapter===14?lightEnergy.snapshot():undefined,fall,showPairField,pairChart,kleinX,kleinY,kleinF,hwParameter,skyCount,...skyState(),frameB,compareRest,olderSlice,secondModel,fullMilne,...fit.snapshot(),aimPass,cylinder,alignedDial,boxTrial,orbitChoice,ray3D,chargeChoice,electricView,readyToLaunch,launchOrigin,showCurves,...pairSettings()});
 };
 function openLesson(n){
   const s=TourPlan.tabs(section().tour).find(item=&gt;item.lesson===n);
-  if(s)choose(s.chapter,s.first);
+  if(s===activeTab()&amp;&amp;s.chapter===20)jumpTo(s.first);
+  else if(s)choose(s.chapter,s.first);
 }
 $(&#x27;guideTabs&#x27;).onclick=e=&gt;{
   const button=e.target.closest(&#x27;button&#x27;);
@@ -25432,6 +25792,13 @@ $(&#x27;guideData&#x27;).onclick=e=&gt;{
   api.save();
 };
 const colors=View.colors;
+const dopplerMirror=createDopplerMirror({$,canvas,L,F,colors,refresh({restart=false}={}){
+  if(!active||chapter!==20)return;
+  book=story(chapter);
+  if(restart)showStep(step,false,null,{prepare:true});
+  else{post();api.draw()}
+  api.save();
+}});
 // Compare states in one fixed geometry, including the discrete shifts of Hantzsche–Wendt.
 const lightEnergy=createLightEnergy({$,L,F,svg,colors,movingSpeed,save:()=&gt;api.save(),
   refresh:()=&gt;{post();api.draw();api.save()}});
@@ -25462,10 +25829,9 @@ function classTable(){
     [&#x27;T²&#x27;,anyStart,signs(2),change+vx+or+vy],
     [L(&#x27;Klein bottle&#x27;,&#x27;Bouteille de Klein&#x27;),L(&#x27;Shift along y&#x27;,&#x27;Translation en y&#x27;),L(&#x27;Either sign of vᵧ&#x27;,&#x27;Signe de vᵧ au choix&#x27;),
       L(&#x27;Shifting x or reversing vₓ alone can change the class&#x27;,&#x27;Décaler M selon x ou inverser seulement vₓ peut changer la classe&#x27;),L(&#x27;Three parameters · x, vₓ, |vᵧ|&#x27;,&#x27;Trois paramètres · x, vₓ, |vᵧ|&#x27;)],
-    [&#x27;Hantzsche–Wendt&#x27;,L(&#x27;One of the 96 symmetries&#x27;,&#x27;Une des 96 symétries&#x27;),
-      L(&#x27;M → M′ with the axes rotated&#x27;,&#x27;M → M′ avec rotation des axes&#x27;),
+    [&#x27;Hantzsche–Wendt&#x27;,L(&#x27;One of the 96 discrete symmetries&#x27;,&#x27;Une des 96 symétries discrètes&#x27;),null,
       L(&#x27;A shift or velocity reversal can change the class&#x27;,&#x27;Déplacer M ou inverser sa vitesse peut changer la classe&#x27;),
-      L(&#x27;No continuous spatial symmetries&#x27;,&#x27;Aucune symétrie spatiale continue&#x27;)]
+      L(&#x27;Six parameters&#x27;,&#x27;Six paramètres&#x27;)+&#x27; · &lt;span class=&quot;component&quot;&gt;x, y, z,&lt;/span&gt; &lt;span class=&quot;component&quot;&gt;v&lt;sub&gt;x&lt;/sub&gt;, v&lt;sub&gt;y&lt;/sub&gt;, v&lt;sub&gt;z&lt;/sub&gt;&lt;/span&gt;&#x27;]
   ];
   const cell=(title,note)=&gt;&#x27;&lt;td&gt;&#x27;+title+(note?&#x27;&lt;span class=&quot;classNote&quot;&gt;&#x27;+note+&#x27;&lt;/span&gt;&#x27;:&#x27;&#x27;)+&#x27;&lt;/td&gt;&#x27;;
   return &#x27;&lt;thead&gt;&lt;tr&gt;&lt;th scope=&quot;col&quot;&gt;&#x27;+L(&#x27;Space&#x27;,&#x27;Espace&#x27;)+&#x27;&lt;/th&gt;&lt;th scope=&quot;col&quot;&gt;&#x27;+L(&#x27;Same class&#x27;,&#x27;Même classe&#x27;)+
@@ -25476,6 +25842,7 @@ function classTable(){
 const names=()=&gt;[L(&#x27;Clockwise&#x27;,&#x27;Sens horaire&#x27;),L(&#x27;Counterclockwise&#x27;,&#x27;Sens inverse&#x27;)];
 const arcChoices=()=&gt;[L(&#x27;Short arc&#x27;,&#x27;Petit arc&#x27;),L(&#x27;Long arc&#x27;,&#x27;Grand arc&#x27;),L(&#x27;Stay still&#x27;,&#x27;Immobiles&#x27;)];
 function setLegend(){
+  if(page().focus===&#x27;dopplerMirror&#x27;){$(&#x27;guideKey&#x27;).innerHTML=dopplerMirror.legend();return}
   if(page().finale){finale.controls();return}
   if(page().motivation){$(&#x27;guideKey&#x27;).textContent=&#x27;&#x27;;return}
   if(page().spin){$(&#x27;guideKey&#x27;).textContent=KleinSpinView.legend(page().spin,L);return}
@@ -25829,6 +26196,8 @@ function readData(){
         L(&#x27;At one instant, B = B₀ on the torus and B = B₀ cos(π(y − s)/H) on the Klein bottle. H is the height. The slider changes the shift s. Advancing by H reverses the sign.&#x27;,
           &#x27;À un instant donné, B = B₀ sur le tore et B = B₀ cos(π(y − s)/H) sur la bouteille de Klein. H est la hauteur. Le curseur règle le décalage s. Avancer de H inverse le signe.&#x27;));
     }
+  }else if(p.focus===&#x27;dopplerMirror&#x27;){
+    html=dopplerMirror.narrative(run?.progress??1,step);
   }else if(p.motivation){
     const ask=p.ship?L(&#x27;Can the spaceship end up moving?&#x27;,&#x27;Le vaisseau peut-il encore avancer une fois le photon récupéré ?&#x27;):
       L(&#x27;Can you determine how fast you are moving? Where you are? Even how old your universe is?&#x27;,
@@ -26419,13 +26788,6 @@ function readData(){
       html+=&#x27;&lt;p class=&quot;guideFollowup&quot;&gt;&#x27;+L(
         &#x27;But send light around the universe and the same experiment can yield different return times. That alone reveals &lt;strong class=&quot;guideTerm&quot;&gt;different kinematic classes&lt;/strong&gt;.&#x27;,
         &#x27;Mais quand la lumière fait le tour de l’Univers, la même expérience peut donner des temps de retour différents. Cela suffit à distinguer &lt;strong class=&quot;guideTerm&quot;&gt;deux classes cinématiques&lt;/strong&gt;.&#x27;)+&#x27;&lt;/p&gt;&#x27;;
-      math(L(&#x27;What remains true?&#x27;,&#x27;Qu’est-ce qui reste vrai ?&#x27;),
-        L(&#x27;The close-up plays in slow motion. M follows a geodesic without accelerating. The law of inertia still holds. In a sufficiently small neighborhood, M cannot detect the way space wraps around.&#x27;,
-          &#x27;Le gros plan est au ralenti. M suit une géodésique sans accélérer. Le principe d’inertie reste valable. Dans un voisinage assez petit, M ne peut pas détecter les recollements de l’espace.&#x27;),
-        L(&#x27;The loop shows how space joins up. Without the mirror, light travels straight ahead all the way back to M.&#x27;,
-          &#x27;La boucle représente le recollement de l’espace. Sans miroir, la lumière continue tout droit et finit par retrouver M.&#x27;),
-        L(&#x27;A global experiment goes outside that neighborhood. On the circle, for example, opposite flashes return together only in the rest frame of the compactification.&#x27;,
-          &#x27;Une expérience globale sort de ce voisinage. Sur le cercle, par exemple, les flashs opposés reviennent ensemble uniquement dans le repère de repos de la compactification.&#x27;));
     }else if(p.focus===&#x27;skyInverse&#x27;){
       html+=&#x27;&lt;label class=&quot;skyMeasure&quot; for=&quot;skyCount&quot;&gt;&#x27;+L(&#x27;Echoes used&#x27;,&#x27;Échos utilisés&#x27;)+&#x27;&lt;output id=&quot;skyN&quot; for=&quot;skyCount&quot;&gt;&lt;/output&gt;&lt;/label&gt;&#x27;+
         &#x27;&lt;input type=&quot;range&quot; min=&quot;1&quot; max=&quot;23&quot; value=&quot;23&quot; id=&quot;skyCount&quot;&gt;&#x27;+
@@ -27453,6 +27815,7 @@ function paint(){
     p.matching?(api.scene.matching.pass?&#x27;M′&#x27;:&#x27;M&#x27;)+&#x27; · τ = &#x27;+F(api.scene.matching.tau,4)+&#x27; s&#x27;:
     p.physics===&#x27;energy&#x27;?(pairChart===&#x27;cover&#x27;?&#x27;T = &#x27;+F(ChargeSymmetry.milne(api.lab).T,2):&#x27;Δt = &#x27;+F(api.lab.t-1,2)):
     p.turn?.brake?brakeClock(p):p.drift?&#x27;t = &#x27;+F(api.lab.t,2)+&#x27; L/c&#x27;:
+    p.focus===&#x27;dopplerMirror&#x27;?dopplerMirror.clock(run?.progress??1):
     p.circles?((run?.progress??1)&lt;.43?L(&#x27;Locally&#x27;,&#x27;Localement&#x27;):L(&#x27;Globally&#x27;,&#x27;Globalement&#x27;)):
     p.klein?.mode===&#x27;join&#x27;?L(&#x27;Flat space&#x27;,&#x27;Espace plat&#x27;):
     p.klein?.mode===&#x27;aim&#x27;?L(&#x27;Return&#x27;,&#x27;Retour&#x27;)+&#x27; · &#x27;+F(Klein.plan(&#x27;aim&#x27;,{x:kleinX,y:kleinY}).duration)+&#x27; s&#x27;:
@@ -27486,7 +27849,7 @@ function paint(){
   if(hasSeek(p)&amp;&amp;!p.klein){
     const from=p.from??0;
     // Illustrations can progress while physical time stays fixed.
-    $(&#x27;kleinTime&#x27;).value=Math.round(1000*(p.circles||p.lightSummary||construction(p)?(run?.progress??1):(api.lab.t-from)/(p.time-from)));
+    $(&#x27;kleinTime&#x27;).value=Math.round(1000*(lightRoundTrip(p)||p.lightSummary||construction(p)?(run?.progress??1):(api.lab.t-from)/(p.time-from)));
     $(&#x27;kleinTime&#x27;).setAttribute(&#x27;aria-valuetext&#x27;,diagramTime(p)?Math.round(100*(run?.progress??1))+&#x27; %&#x27;:p.turn?.brake?brakeClock(p):p.study?&#x27;t = &#x27;+F(api.lab.t,3)+&#x27; L/c&#x27;:F(api.lab.t-from)+&#x27; s&#x27;);
   }
   if(p.klein&amp;&amp;p.ms){
@@ -27496,6 +27859,7 @@ function paint(){
   }
   readData();
   if(!$(&#x27;kinematicSummary&#x27;).hidden||canvas.clientWidth&lt;40||canvas.clientHeight&lt;40)return;
+  if(p.focus===&#x27;dopplerMirror&#x27;){dopplerMirror.draw(run?.progress??1,step);return}
   if(p.motivation){
     drawTourMotivation(canvas,{ship:p.ship,progress:preview?.progress??1,L,F,colors});return;
   }
